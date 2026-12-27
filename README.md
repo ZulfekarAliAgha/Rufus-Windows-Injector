@@ -302,3 +302,29 @@ VERSION: v0.79 by Zulali 12/12/2026
 ### 📝 Changelog
 
 - v0.79 (12/12/2026): Initial baseline release.
+
+---
+
+## 🖥️ Screenshots
+
+![](./Rufus%20Windows%20Injector%20v0.79%20%5BInstaller%5D.png)
+
+> **1. Injector Installer (`Injector Installer.cmd`):** Patches the Rufus Windows USB drive and confirms when the bootable media is ready to use.
+
+<br>
+
+![](./Rufus%20Windows%20Injector%20v0.79%20%5BUninstaller%5D.png)
+
+> **2. Injector Uninstaller (`Injector Uninstaller.cmd`):** Removes the injected answer files and restores the Rufus bootable USB drive to its original state.
+
+<br>
+
+![](./Rufus%20Windows%20Injector%20v0.79%20%5BSoftware%20Installer%5D.png)
+
+> **3. Software Installer — Menu (`Software Installer.cmd`):** Launches automatically at first desktop logon (or manually) to let you choose Office, Apps, Both, or copying the WinGet Installer to the Desktop.
+
+<br>
+
+![](./Rufus%20Windows%20Injector%20v0.79%20%5BSoftware%20Installer%5D%20Success.png)
+
+> **4. Software Installer — Completed (`Software Installer.cmd`):** Displays live completion percentages for Microsoft Office 2024 and all selected apps, and saves the full log to `C:\Install_Log.txt`.
