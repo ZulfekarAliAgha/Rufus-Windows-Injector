@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+===================================================================
+                    _____ _____ __    _____ __    __
+                   |__   |  |  |  |  |  _  |  |  |  |
+                   |   __|  |  |  |__|     |  |__|  |
+                   |_____|_____|_____|__|__|_____|__|
+
+  PROJECT: Rufus Windows Injector
+  VERSION: v0.79 by Zulali 12/12/2026
+===================================================================
+-->
+
+<!--
+  Windows Setup answer file.
+
+  This file supplements the unattended configuration already provided
+  by the Windows installation media.
+
+  The windowsPE section automates the initial Windows Setup questions
+  while deliberately leaving disk and partition selection interactive.
+
+  No DiskConfiguration or InstallTo settings are specified. This allows
+  a technician or advanced user to manually select, create, delete or
+  format partitions before continuing the installation.
+
+  The oobeSystem section contains two additional OOBE settings used to
+  suppress the online-account and wireless-network setup pages.
+
+  This file does not replace or modify any other unattended answer file
+  that may already exist in the Windows installation media.
+-->
+
+<unattend xmlns="urn:schemas-microsoft-com:unattend"
+          xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
+
+
+  <!-- ============================================================
+       WINDOWS PE
+       Controls the initial Windows Setup environment.
+       ============================================================ -->
+
+  <settings pass="windowsPE">
+
+
+    <!--
+      Defines the language, keyboard and regional settings used by
+      Windows Setup so the initial language/keyboard selection pages
+      do not require manual input.
+    -->
+
+    <component name="Microsoft-Windows-International-Core-WinPE"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+
+      <!-- Language used by the Windows Setup interface. -->
+      <SetupUILanguage>
+        <UILanguage>en-GB</UILanguage>
+      </SetupUILanguage>
+
+      <!-- United Kingdom keyboard layout. -->
+      <InputLocale>0809:00000809</InputLocale>
+
+      <!-- Regional and language settings used during Windows Setup. -->
+      <SystemLocale>en-GB</SystemLocale>
+      <UILanguage>en-GB</UILanguage>
+      <UserLocale>en-GB</UserLocale>
+
+    </component>
+
+
+    <!--
+      Supplies answers to the initial Windows Setup questions.
+
+      DiskConfiguration and InstallTo are intentionally NOT present.
+      Windows Setup therefore remains interactive when it reaches the
+      disk/partition selection stage.
+    -->
+
+    <component name="Microsoft-Windows-Setup"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+
+
+      <!-- Accept the Windows licence agreement automatically. -->
+      <UserData>
+        <AcceptEula>true</AcceptEula>
+
+        <!--
+          No product key is supplied here. Activation/licensing is
+          handled independently by Windows.
+        -->
+        <ProductKey>
+          <Key></Key>
+        </ProductKey>
+      </UserData>
+
+
+      <!--
+        Select the Windows image to install.
+
+        Only the image source is specified. There is deliberately no
+        InstallTo destination, leaving disk/partition selection manual.
+      -->
+
+      <ImageInstall>
+        <OSImage>
+
+          <InstallFrom>
+            <MetaData wcm:action="add">
+
+              <!-- Select image index 6 from the installation image. -->
+              <Key>/IMAGE/INDEX</Key>
+              <Value>6</Value>
+
+            </MetaData>
+          </InstallFrom>
+
+        </OSImage>
+      </ImageInstall>
+
+    </component>
+
+  </settings>
+
+
+  <!-- ============================================================
+       OOBE SYSTEM
+
+       These settings are intended to suppress the online-account and
+       wireless-network setup pages during Windows OOBE.
+
+       They are the same two OOBE settings used by Rufus when its
+       Silent Install configuration suppresses the network interruption.
+
+       Whether these settings are processed from this particular answer
+       file during OOBE depends on Windows Setup's answer-file processing.
+       They do not affect the proven windowsPE/partitioning behaviour above.
+       ============================================================ -->
+
+  <settings pass="oobeSystem">
+
+    <component name="Microsoft-Windows-Shell-Setup"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+
+      <OOBE>
+
+        <!-- Suppress Microsoft/online-account setup pages. -->
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+
+        <!-- Suppress the wireless-network setup page during OOBE. -->
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+
+      </OOBE>
+
+    </component>
+
+  </settings>
+
+
+</unattend>

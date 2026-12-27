@@ -1,0 +1,12 @@
+<Configuration>
+  <Add SourcePath="." OfficeClientEdition="64" Channel="PerpetualVL2024" AllowCdnFallBack="True">
+    <Product ID="ProPlus2024Volume">
+      <Language ID="MatchOS" Fallback="en-gb" />
+      <ExcludeApp ID="Access" />
+      <ExcludeApp ID="Lync" />
+    </Product>
+  </Add>
+  <Display Level="None" CompletionNotice="No" SuppressModal="Yes" AcceptEULA="TRUE" />
+  <Property Name="AUTOACTIVATE" Value="0" />
+  <Property Name="FORCEAPPSHUTDOWN" Value="TRUE" />
+</Configuration>

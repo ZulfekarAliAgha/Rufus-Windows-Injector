@@ -1,0 +1,44 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+===================================================================
+
+This project includes or references unmodified third-party
+components. These components remain subject to their own respective
+licenses below, separate from the MIT License governing Zulali's
+original work.
+
+-------------------------------------------------------------------
+1. wimlib (wimlib-imagex.exe, libwim-15.dll)
+-------------------------------------------------------------------
+Website: https://wimlib.net/
+Copyright (C) 2012-2024 Eric Biggers
+
+wimlib is free software; you can redistribute it and/or modify it
+under the terms of the GNU General Public License (GPL) version 3
+or (at your option) any later version, or the GNU Lesser General
+Public License (LGPL) version 3 or any later version.
+
+Source code and full license terms are available at:
+https://wimlib.net/git/
+
+-------------------------------------------------------------------
+2. 7-Zip (7z.exe, 7z.dll)
+-------------------------------------------------------------------
+Website: https://www.7-zip.org/
+Copyright (C) 1999-2026 Igor Pavlov
+
+7-Zip is free software distributed under the GNU Lesser General
+Public License (LGPL) version 2.1 or later (with unRAR restriction
+where applicable).
+
+Source code and full license terms are available at:
+https://www.7-zip.org/download.html
+https://www.7-zip.org/license.txt
+
+-------------------------------------------------------------------
+NO WARRANTY
+-------------------------------------------------------------------
+All third-party components are provided "as is", without warranty
+of any kind, express or implied, including but not limited to the
+warranties of merchantability, fitness for a particular purpose,
+and noninfringement. See each component's respective license for
+full terms and conditions.
